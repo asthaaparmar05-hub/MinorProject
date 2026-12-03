@@ -1,0 +1,51 @@
+{
+  "name": "nocapskills-backend",
+  "version": "1.0.0",
+  "description": "NoCapSkills REST API: skill-gap analysis and career guidance for students",
+  "private": true,
+  "main": "src/server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "postinstall": "prisma generate",
+    "db:local": "node scripts/local-db.mjs",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.js",
+    "db:studio": "prisma studio",
+    "check:links": "node scripts/check-resource-links.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:e2e": "node scripts/e2e-smoke.js",
+    "eval:extraction": "node scripts/evaluate-extraction.js",
+    "samples": "node scripts/make-sample-resumes.js",
+    "db:fix-encoding": "node scripts/fix-local-db-encoding.mjs"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "prisma": "6.19.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "embedded-postgres": "^18.7.0-beta.19",
+    "nodemon": "^3.1.14",
+    "pdf-lib": "^1.17.1",
+    "pg": "^8.23.1"
+  }
+}

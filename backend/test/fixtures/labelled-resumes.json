@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ds-1",
+    "text": "Developed projects using Python, SQL and Pandas. Familiar with Power BI and AWS.",
+    "expected": [
+      "Python",
+      "SQL",
+      "Pandas",
+      "Power BI",
+      "AWS"
+    ]
+  },
+  {
+    "id": "ds-2",
+    "text": "Built a churn prediction model with scikit-learn and XGBoost. Performed EDA in Jupyter notebooks, visualised results with Seaborn and Matplotlib. Strong in statistics and probability.",
+    "expected": [
+      "scikit-learn",
+      "Exploratory Data Analysis",
+      "Jupyter Notebook",
+      "Seaborn",
+      "Matplotlib",
+      "Statistics"
+    ]
+  },
+  {
+    "id": "web-1",
+    "text": "Frontend: HTML5, CSS3, JavaScript (ES6+), React.js, Redux Toolkit, Tailwind. Backend: Node.js, Express.js, REST APIs, MongoDB. Version control with Git and GitHub.",
+    "expected": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "React",
+      "Redux",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "MongoDB",
+      "Git",
+      "GitHub"
+    ]
+  },
+  {
+    "id": "sd-1",
+    "text": "Languages: C, C++, Java, Python. Solved 400+ problems on LeetCode covering data structures and algorithms. Coursework: Operating Systems, Computer Networks, DBMS, OOPS.",
+    "expected": [
+      "C",
+      "C++",
+      "Java",
+      "Python",
+      "Data Structures & Algorithms",
+      "Operating Systems",
+      "Computer Networks",
+      "Database Design",
+      "Object-Oriented Programming"
+    ]
+  },
+  {
+    "id": "cloud-1",
+    "text": "Deployed containerised microservices on Kubernetes (k8s) using Docker and Helm. Wrote Terraform for AWS infrastructure. Set up CI/CD pipelines with GitHub Actions. Comfortable with Linux and Bash scripting.",
+    "expected": [
+      "Microservices",
+      "Kubernetes",
+      "Docker",
+      "Terraform",
+      "AWS",
+      "CI/CD",
+      "Linux",
+      "Shell Scripting"
+    ]
+  },
+  {
+    "id": "de-1",
+    "text": "Designed ETL pipelines in Apache Airflow loading data into a Snowflake data warehouse. Processed large datasets with PySpark and Spark SQL. Streamed events through Kafka.",
+    "expected": [
+      "ETL / Data Pipelines",
+      "Apache Airflow",
+      "Data Warehousing",
+      "Apache Spark",
+      "Apache Kafka"
+    ]
+  },
+  {
+    "id": "bi-1",
+    "text": "Created interactive dashboards in Tableau and Power BI using DAX. Advanced Excel (pivot tables, VLOOKUP). Presented insights to stakeholders; strong communication skills.",
+    "expected": [
+      "Tableau",
+      "Power BI",
+      "Excel",
+      "Communication",
+      "Data Visualization",
+      "Business Acumen"
+    ]
+  },
+  {
+    "id": "ml-1",
+    "text": "Implemented CNNs in PyTorch for image classification; fine-tuned transformer models with Hugging Face for sentiment analysis. Deployed models with FastAPI and Docker (MLOps).",
+    "expected": [
+      "Deep Learning",
+      "PyTorch",
+      "Computer Vision",
+      "Natural Language Processing",
+      "FastAPI",
+      "Docker",
+      "MLOps"
+    ]
+  },
+  {
+    "id": "noise-1",
+    "text": "Rahul R. completed R&D internship. I excel at working under pressure and I am a go-getter. Scored Grade A in Section C.",
+    "expected": []
+  },
+  {
+    "id": "soft-1",
+    "text": "Led a team of five as club president. Known for teamwork, time management and problem-solving skills. Quick learner.",
+    "expected": [
+      "Leadership",
+      "Teamwork",
+      "Time Management",
+      "Problem Solving",
+      "Adaptability"
+    ]
+  },
+  {
+    "id": "hard-1",
+    "note": "Phrasings outside the curated vocabulary; expected to show misses.",
+    "text": "Proficient in Go and Rust. Built REST services and pipelines on Azure DevOps. Familiar with deep neural nets and LLM fine-tuning.",
+    "expected": [
+      "Go",
+      "REST APIs",
+      "Microsoft Azure",
+      "Deep Learning",
+      "Large Language Models"
+    ]
+  },
+  {
+    "id": "hard-2",
+    "note": "Near-miss words and informal phrasing.",
+    "text": "Excel-lent analytical thinker. Used MS Excel and Google Sheets; wrote SQL Server stored procedures; reactive programming with RxJS.",
+    "expected": [
+      "Excel",
+      "SQL",
+      "Critical Thinking"
+    ]
+  }
+]

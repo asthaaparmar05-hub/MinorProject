@@ -1,0 +1,500 @@
+// NoCapSkills database schema (PostgreSQL via Prisma 6).
+// Conventions: UUID primary keys, snake_case table/column names, timezone-aware timestamps.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum SkillCategory {
+  PROGRAMMING
+  FRONTEND
+  BACKEND
+  DATABASE
+  DATA_ENGINEERING
+  DATA_ANALYSIS
+  DATA_SCIENCE
+  MACHINE_LEARNING
+  CLOUD_DEVOPS
+  CS_FUNDAMENTALS
+  TOOLS
+  SOFT_SKILL
+}
+
+/// Where a student skill record first came from.
+enum SkillOrigin {
+  RESUME
+  MANUAL
+}
+
+/// Detection evidence is kept separate from student confirmation.
+enum StudentSkillStatus {
+  PENDING // detected in a resume, not yet reviewed by the student
+  CONFIRMED // student confirmed it and set a proficiency level
+  REJECTED // student said the detection is wrong; never re-suggested
+}
+
+enum ResumeStatus {
+  PROCESSING
+  PROCESSED
+  FAILED
+}
+
+enum Importance {
+  HIGH // weight 3
+  MEDIUM // weight 2
+  LOW // weight 1
+}
+
+/// Gap interpretation: 0 = met, 1 = improvement needed, >=2 = high priority.
+enum GapPriority {
+  MET
+  IMPROVE
+  HIGH
+}
+
+enum MatchStatus {
+  MET
+  PARTIAL
+  MISSING
+}
+
+/// How the current level used in an analysis was known.
+enum CurrentState {
+  CONFIRMED // student-confirmed level (may be 0 = "None")
+  DETECTED_UNCONFIRMED // seen in a resume but not confirmed, counted as 0
+  NOT_IN_PROFILE // no record at all, counted as 0
+}
+
+enum TaskStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum ResourceType {
+  DOCUMENTATION
+  COURSE
+  TUTORIAL
+  BOOK
+  PRACTICE
+}
+
+// ---------------------------------------------------------------------------
+// Accounts and student data
+// ---------------------------------------------------------------------------
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  profile       StudentProfile?
+  resumes       Resume[]
+  studentSkills StudentSkill[]
+  analyses      Analysis[]
+  roadmaps      Roadmap[]
+
+  @@map("users")
+}
+
+model StudentProfile {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @unique @map("user_id") @db.Uuid
+  college        String?
+  degree         String?
+  branch         String?
+  semester       Int?
+  graduationYear Int?     @map("graduation_year")
+  bio            String?
+  interests      String[]
+  /// [{ title, description, techStack: string[], url? }]
+  projects       Json     @default("[]")
+  /// [{ name, issuer, year? , url? }]
+  certifications Json     @default("[]")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Career preferences: shown as a separate factor, never mixed into the fit score.
+  preferredRoles CareerRole[] @relation("PreferredRoles")
+
+  @@map("student_profiles")
+}
+
+model Resume {
+  id            String       @id @default(uuid()) @db.Uuid
+  userId        String       @map("user_id") @db.Uuid
+  fileName      String       @map("file_name")
+  fileSizeBytes Int          @map("file_size_bytes")
+  pageCount     Int?         @map("page_count")
+  /// The original PDF is NOT stored (container disks are not permanent); only extracted text.
+  extractedText String?      @map("extracted_text")
+  status        ResumeStatus @default(PROCESSING)
+  errorMessage  String?      @map("error_message")
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user       User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  detections ResumeSkillDetection[]
+
+  @@index([userId, createdAt])
+  @@map("resumes")
+}
+
+/// Evidence of where a skill was detected in a resume. Not proof of proficiency.
+model ResumeSkillDetection {
+  id          String  @id @default(uuid()) @db.Uuid
+  resumeId    String  @map("resume_id") @db.Uuid
+  skillId     String  @map("skill_id") @db.Uuid
+  matchedTerm String  @map("matched_term")
+  snippet     String?
+  occurrences Int     @default(1)
+  confidence  Float
+  /// true when suggested because a more specific skill was found (e.g. MySQL suggests SQL)
+  implied     Boolean @default(false)
+  impliedBy   String? @map("implied_by")
+
+  resume Resume @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  skill  Skill  @relation(fields: [skillId], references: [id])
+
+  @@unique([resumeId, skillId])
+  @@index([skillId])
+  @@map("resume_skill_detections")
+}
+
+model StudentSkill {
+  id          String             @id @default(uuid()) @db.Uuid
+  userId      String             @map("user_id") @db.Uuid
+  skillId     String             @map("skill_id") @db.Uuid
+  /// 0 None, 1 Basic, 2 Intermediate, 3 Strong. Null until the student confirms.
+  proficiency Int?
+  origin      SkillOrigin
+  status      StudentSkillStatus
+  confidence  Float?
+  evidence    String?
+  confirmedAt DateTime?          @map("confirmed_at") @db.Timestamptz(3)
+  createdAt   DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skill Skill @relation(fields: [skillId], references: [id])
+
+  @@unique([userId, skillId])
+  @@index([skillId])
+  @@map("student_skills")
+}
+
+// ---------------------------------------------------------------------------
+// Reference data (seeded from prisma/data, safe to re-run)
+// ---------------------------------------------------------------------------
+
+model Skill {
+  id             String        @id @default(uuid()) @db.Uuid
+  slug           String        @unique
+  name           String        @unique
+  category       SkillCategory
+  description    String?
+  /// Topics a learner should focus on; used to write roadmap tasks.
+  learningFocus  String?       @map("learning_focus")
+  /// A more general skill this one is evidence for (MySQL -> SQL). Used only for suggestions.
+  impliesSkillId String?       @map("implies_skill_id") @db.Uuid
+
+  impliesSkill  Skill?  @relation("SkillImplies", fields: [impliesSkillId], references: [id])
+  impliedBy     Skill[] @relation("SkillImplies")
+
+  aliases         SkillAlias[]
+  prerequisites   SkillPrerequisite[]    @relation("DependentSkill")
+  prerequisiteFor SkillPrerequisite[]    @relation("PrerequisiteSkill")
+  roleSkills      RoleSkill[]
+  studentSkills   StudentSkill[]
+  resources       LearningResource[]
+  projectSkills   ProjectSkill[]
+  detections      ResumeSkillDetection[]
+  analysisResults AnalysisSkillResult[]
+  roadmapTasks    RoadmapTask[]
+
+  @@index([category])
+  @@map("skills")
+}
+
+/// ALIAS = same skill (JS = JavaScript). RELATED_TERM = evidence only ("hypothesis testing" -> Statistics).
+enum AliasKind {
+  ALIAS
+  RELATED_TERM
+}
+
+model SkillAlias {
+  id              String    @id @default(uuid()) @db.Uuid
+  skillId         String    @map("skill_id") @db.Uuid
+  alias           String
+  /// lower-cased, whitespace/hyphen-normalised form; globally unique so one alias maps to one skill
+  normalizedAlias String    @unique @map("normalized_alias")
+  kind            AliasKind @default(ALIAS)
+  /// e.g. "C" and "R" only match when written in capitals
+  caseSensitive   Boolean   @default(false) @map("case_sensitive")
+
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@index([skillId])
+  @@map("skill_aliases")
+}
+
+/// "skill" builds on "prerequisite" (Deep Learning builds on Machine Learning). Orders roadmaps.
+model SkillPrerequisite {
+  skillId        String @map("skill_id") @db.Uuid
+  prerequisiteId String @map("prerequisite_id") @db.Uuid
+
+  skill        Skill @relation("DependentSkill", fields: [skillId], references: [id], onDelete: Cascade)
+  prerequisite Skill @relation("PrerequisiteSkill", fields: [prerequisiteId], references: [id], onDelete: Cascade)
+
+  @@id([skillId, prerequisiteId])
+  @@map("skill_prerequisites")
+}
+
+model CareerRole {
+  id             String    @id @default(uuid()) @db.Uuid
+  slug           String    @unique
+  name           String    @unique
+  description    String
+  category       String
+  sourceNotes    String?   @map("source_notes")
+  lastReviewedAt DateTime? @map("last_reviewed_at") @db.Date
+
+  requirements      RoleSkill[]
+  preferredBy       StudentProfile[]      @relation("PreferredRoles")
+  analysesTargeting Analysis[]
+  matches           AnalysisRoleMatch[]
+  skillResults      AnalysisSkillResult[]
+  roadmaps          Roadmap[]
+
+  @@map("career_roles")
+}
+
+model RoleSkill {
+  id           String     @id @default(uuid()) @db.Uuid
+  roleId       String     @map("role_id") @db.Uuid
+  skillId      String     @map("skill_id") @db.Uuid
+  importance   Importance
+  /// 1 Basic, 2 Intermediate, 3 Strong
+  minimumLevel Int        @map("minimum_level")
+  /// Requirements sharing a groupKey are alternatives ("Java or C++ or Python"); best one counts.
+  groupKey     String?    @map("group_key")
+  groupLabel   String?    @map("group_label")
+  sortOrder    Int        @default(0) @map("sort_order")
+
+  role  CareerRole @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  skill Skill      @relation(fields: [skillId], references: [id])
+
+  @@unique([roleId, skillId])
+  @@index([skillId])
+  @@map("role_skills")
+}
+
+model LearningResource {
+  id             String       @id @default(uuid()) @db.Uuid
+  skillId        String       @map("skill_id") @db.Uuid
+  title          String
+  url            String
+  provider       String?
+  type           ResourceType
+  isFree         Boolean      @default(true) @map("is_free")
+  /// Order within the skill's list in prisma/data/resources.js; the first one is linked in roadmap tasks.
+  sortOrder      Int          @default(0) @map("sort_order")
+  lastVerifiedAt DateTime?    @map("last_verified_at") @db.Timestamptz(3)
+
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@unique([skillId, url])
+  @@map("learning_resources")
+}
+
+model Project {
+  id            String     @id @default(uuid()) @db.Uuid
+  slug          String     @unique
+  title         String
+  description   String
+  difficulty    Difficulty
+  prerequisites String[]
+  steps         String[]
+  resourceTitle String?    @map("resource_title")
+  resourceUrl   String?    @map("resource_url")
+  sourceNote    String?    @map("source_note")
+
+  skills   ProjectSkill[]
+  roadmaps RoadmapProject[]
+  tasks    RoadmapTask[]
+
+  @@map("projects")
+}
+
+model ProjectSkill {
+  projectId String @map("project_id") @db.Uuid
+  skillId   String @map("skill_id") @db.Uuid
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  skill   Skill   @relation(fields: [skillId], references: [id])
+
+  @@id([projectId, skillId])
+  @@index([skillId])
+  @@map("project_skills")
+}
+
+// ---------------------------------------------------------------------------
+// Analysis snapshots (never updated after creation)
+// ---------------------------------------------------------------------------
+
+model Analysis {
+  id               String   @id @default(uuid()) @db.Uuid
+  userId           String   @map("user_id") @db.Uuid
+  targetRoleId     String   @map("target_role_id") @db.Uuid
+  /// true when the student picked the role; false when the top-ranked role was used
+  targetChosen     Boolean  @default(true) @map("target_chosen")
+  targetFitScore   Float    @map("target_fit_score")
+  formulaVersion   String   @map("formula_version")
+  skillsConsidered Int      @map("skills_considered")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user         User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  targetRole   CareerRole            @relation(fields: [targetRoleId], references: [id])
+  roleMatches  AnalysisRoleMatch[]
+  skillResults AnalysisSkillResult[]
+  roadmap      Roadmap?
+
+  @@index([userId, createdAt])
+  @@map("analyses")
+}
+
+/// One row per career role ranked in an analysis.
+model AnalysisRoleMatch {
+  id               String  @id @default(uuid()) @db.Uuid
+  analysisId       String  @map("analysis_id") @db.Uuid
+  roleId           String  @map("role_id") @db.Uuid
+  roleName         String  @map("role_name")
+  fitScore         Float   @map("fit_score")
+  /// The synopsis formula sum(w*s)/(3*sum(w)), kept for transparency
+  proficiencyIndex Float   @map("proficiency_index")
+  rank             Int
+  metCount         Int     @map("met_count")
+  partialCount     Int     @map("partial_count")
+  missingCount     Int     @map("missing_count")
+  isPreferred      Boolean @default(false) @map("is_preferred")
+  summary          String
+  /// string[] of plain-language reasons
+  explanation      Json
+
+  analysis Analysis   @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  role     CareerRole @relation(fields: [roleId], references: [id])
+
+  @@unique([analysisId, roleId])
+  @@map("analysis_role_matches")
+}
+
+/// Per-skill snapshot for every role in an analysis (names copied so history stays readable).
+model AnalysisSkillResult {
+  id            String       @id @default(uuid()) @db.Uuid
+  analysisId    String       @map("analysis_id") @db.Uuid
+  roleId        String       @map("role_id") @db.Uuid
+  skillId       String       @map("skill_id") @db.Uuid
+  skillName     String       @map("skill_name")
+  category      SkillCategory
+  importance    Importance
+  weight        Int
+  requiredLevel Int          @map("required_level")
+  currentLevel  Int          @map("current_level")
+  currentState  CurrentState @map("current_state")
+  gapLevel      Int          @map("gap_level")
+  priority      GapPriority
+  status        MatchStatus
+  groupLabel    String?      @map("group_label")
+  alternatives  String[]
+  explanation   String
+  sortOrder     Int          @map("sort_order")
+
+  analysis Analysis   @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  role     CareerRole @relation(fields: [roleId], references: [id])
+  skill    Skill      @relation(fields: [skillId], references: [id])
+
+  @@unique([analysisId, roleId, skillId])
+  @@index([analysisId, roleId])
+  @@map("analysis_skill_results")
+}
+
+// ---------------------------------------------------------------------------
+// Roadmaps and progress
+// ---------------------------------------------------------------------------
+
+model Roadmap {
+  id         String   @id @default(uuid()) @db.Uuid
+  /// one roadmap per analysis; re-generating returns the existing one
+  analysisId String   @unique @map("analysis_id") @db.Uuid
+  userId     String   @map("user_id") @db.Uuid
+  roleId     String   @map("role_id") @db.Uuid
+  title      String
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  analysis Analysis         @relation(fields: [analysisId], references: [id], onDelete: Cascade)
+  user     User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role     CareerRole       @relation(fields: [roleId], references: [id])
+  tasks    RoadmapTask[]
+  projects RoadmapProject[]
+
+  @@index([userId, createdAt])
+  @@map("roadmaps")
+}
+
+model RoadmapTask {
+  id                 String      @id @default(uuid()) @db.Uuid
+  roadmapId          String      @map("roadmap_id") @db.Uuid
+  skillId            String      @map("skill_id") @db.Uuid
+  sequence           Int
+  title              String
+  description        String
+  currentLevel       Int         @map("current_level")
+  targetLevel        Int         @map("target_level")
+  priority           GapPriority
+  importance         Importance
+  orderReason        String?     @map("order_reason")
+  resourceTitle      String?     @map("resource_title")
+  resourceUrl        String?     @map("resource_url")
+  suggestedProjectId String?     @map("suggested_project_id") @db.Uuid
+  status             TaskStatus  @default(NOT_STARTED)
+  completedAt        DateTime?   @map("completed_at") @db.Timestamptz(3)
+  updatedAt          DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  roadmap          Roadmap  @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  skill            Skill    @relation(fields: [skillId], references: [id])
+  suggestedProject Project? @relation(fields: [suggestedProjectId], references: [id])
+
+  @@unique([roadmapId, sequence])
+  @@map("roadmap_tasks")
+}
+
+model RoadmapProject {
+  roadmapId String @map("roadmap_id") @db.Uuid
+  projectId String @map("project_id") @db.Uuid
+  score     Float
+  reason    String
+
+  roadmap Roadmap @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id])
+
+  @@id([roadmapId, projectId])
+  @@map("roadmap_projects")
+}

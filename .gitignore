@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# env files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# local embedded Postgres data
+backend/.local-pg/
+
+# build output
+frontend/.next/
+frontend/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# logs / OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# test artifacts
+backend/test-output/
