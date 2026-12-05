@@ -27,16 +27,16 @@ function MatchCard({ match, analysisId, isTarget }) {
   }
 
   return (
-    <Card className={isTarget ? 'border-indigo-300' : ''}>
+    <Card className={isTarget ? 'border-accent/40' : ''}>
       <CardBody className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-slate-100 text-sm font-bold text-slate-600">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ash text-sm font-medium text-graphite">
               {match.rank}
             </span>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-semibold text-slate-900">{match.roleName}</h2>
+                <h2 className="text-lg font-medium text-ink">{match.roleName}</h2>
                 {isTarget && <Badge tone="indigo">Target</Badge>}
                 {match.isPreferred && (
                   <Badge tone="emerald" title="You listed this role in your preferences. Preferences do not change the score.">
@@ -44,12 +44,12 @@ function MatchCard({ match, analysisId, isTarget }) {
                   </Badge>
                 )}
               </div>
-              <p className="text-sm text-slate-600">{match.summary}</p>
+              <p className="text-sm text-graphite">{match.summary}</p>
             </div>
           </div>
           <div className="text-right">
-            <p className={`text-2xl font-bold ${TEXT_TONE[tone]}`}>{pct(match.fitScore)}</p>
-            <p className="text-xs text-slate-500">current fit</p>
+            <p className={`text-2xl font-medium ${TEXT_TONE[tone]}`}>{pct(match.fitScore)}</p>
+            <p className="text-xs text-pewter">current fit</p>
           </div>
         </div>
         <ProgressBar value={match.fitScore} tone={tone} label={`${match.roleName} fit`} />
@@ -59,8 +59,8 @@ function MatchCard({ match, analysisId, isTarget }) {
           <Badge tone="rose">{match.counts.missing} missing</Badge>
         </div>
         <div>
-          <p className="text-sm font-medium text-slate-800">Why this score?</p>
-          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-600">
+          <p className="text-sm font-medium text-ink">Why this score?</p>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-graphite">
             {match.explanation.map((e) => (
               <li key={e}>{e}</li>
             ))}
@@ -110,7 +110,7 @@ export default function CareersPage() {
   return (
     <>
       {header}
-      <p className="mb-4 text-sm text-slate-500">
+      <p className="mb-4 text-sm text-pewter">
         From your analysis on {formatDate(analysis.createdAt, true)}, using {analysis.skillsConsidered} confirmed skills. Ranked by
         fit score; ties are broken by overall proficiency, then by name.
       </p>

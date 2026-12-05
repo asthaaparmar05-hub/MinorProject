@@ -1,8 +1,38 @@
 @import "tailwindcss";
 
+/*
+ * NoCapSkills design tokens, based on the Tesla-inspired design system:
+ * white canvas, three text greys, one blue for actions, 4px radii,
+ * weights 400/500 only, no shadows or gradients, 0.33s colour transitions.
+ * Universal Sans is proprietary, so Geist stands in for both Display and Text.
+ */
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), -apple-system, Arial, sans-serif;
+  --font-display: var(--font-geist-sans), -apple-system, Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@theme {
+  /* Action */
+  --color-accent: #3e6ae1; /* Electric Blue: primary CTAs and interactive text only */
+  --color-accent-hover: #3457c4;
+  --color-accent-soft: #eef2fc;
+
+  /* Text */
+  --color-ink: #171a20; /* Carbon Dark: headings, nav, dark surfaces */
+  --color-graphite: #393c41; /* body text */
+  --color-pewter: #5c5e62; /* secondary text, sub-links */
+  --color-fog: #8e8e8e; /* placeholders, disabled */
+
+  /* Surfaces and lines */
+  --color-ash: #f4f4f4; /* alternate surface */
+  --color-cloud: #eeeeee; /* dividers, light borders */
+  --color-silver: #d0d1d2; /* input borders */
+
+  --radius-card: 12px;
+
+  --default-transition-duration: 330ms;
+  --default-transition-timing-function: cubic-bezier(0.5, 0, 0, 0.75);
 }
 
 :root {
@@ -10,12 +40,40 @@
 }
 
 body {
-  background: #f8fafc;
-  color: #0f172a;
+  background: #ffffff;
+  color: var(--color-graphite);
+  font-size: 14px;
+  line-height: 1.43;
+}
+
+/* No bold anywhere: the system uses 400 and 500 only. */
+b,
+strong,
+th {
+  font-weight: 500;
 }
 
 /* Visible keyboard focus everywhere */
 :focus-visible {
-  outline: 2px solid #4f46e5;
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

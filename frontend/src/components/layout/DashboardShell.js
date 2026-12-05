@@ -10,6 +10,7 @@ import {
 import { api, UNAUTHORIZED_EVENT } from '@/lib/api';
 import { useApi } from '@/hooks/useApi';
 import { AuthContext } from './AuthContext';
+import Logo from '@/components/common/Logo';
 import { Spinner, ErrorState } from '@/components/common/ui';
 
 const NAV = [
@@ -25,6 +26,11 @@ const NAV = [
   { href: '/dashboard/roles', label: 'Explore Roles', icon: Compass },
 ];
 
+const itemClass = (active) =>
+  `flex items-center gap-3 rounded px-3 py-2 text-sm font-medium transition-colors ${
+    active ? 'bg-ash text-ink' : 'text-pewter hover:bg-ash hover:text-ink'
+  }`;
+
 function NavLinks({ pathname, onNavigate }) {
   return (
     <ul className="space-y-0.5">
@@ -32,14 +38,7 @@ function NavLinks({ pathname, onNavigate }) {
         const active = href === '/dashboard' ? pathname === href : pathname.startsWith(href);
         return (
           <li key={href}>
-            <Link
-              href={href}
-              onClick={onNavigate}
-              aria-current={active ? 'page' : undefined}
-              className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                active ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-              }`}
-            >
+            <Link href={href} onClick={onNavigate} aria-current={active ? 'page' : undefined} className={itemClass(active)}>
               <Icon className="size-4 shrink-0" aria-hidden />
               {label}
             </Link>
@@ -53,34 +52,48 @@ function NavLinks({ pathname, onNavigate }) {
 function Sidebar({ pathname, onNavigate, onLogout }) {
   return (
     <div className="flex h-full flex-col">
-      <Link href="/" className="flex items-center gap-2 px-4 py-5" onClick={onNavigate}>
-        <span className="grid size-8 place-items-center rounded-lg bg-indigo-600 text-sm font-black text-white">N</span>
-        <span className="text-lg font-bold tracking-tight text-slate-900">
-          NoCap<span className="text-indigo-600">Skills</span>
-        </span>
-      </Link>
+      <div className="px-5 pb-6 pt-6">
+        <Logo onClick={onNavigate} />
+      </div>
       <nav className="flex-1 overflow-y-auto px-3" aria-label="Main">
         <NavLinks pathname={pathname} onNavigate={onNavigate} />
       </nav>
-      <div className="space-y-0.5 border-t border-slate-200 p-3">
+      <div className="space-y-0.5 border-t border-cloud p-3">
         <Link
           href="/dashboard/settings"
           onClick={onNavigate}
-          className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium ${
-            pathname.startsWith('/dashboard/settings') ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100'
-          }`}
+          aria-current={pathname.startsWith('/dashboard/settings') ? 'page' : undefined}
+          className={itemClass(pathname.startsWith('/dashboard/settings'))}
         >
           <Settings className="size-4" aria-hidden /> Settings
         </Link>
-        <button
-          type="button"
-          onClick={onLogout}
-          className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
-        >
-          <LogOut className="size-4" aria-hidden /> Logout
+        <button type="button" onClick={onLogout} className={`w-full ${itemClass(false)}`}>
+          <LogOut className="size-4" aria-hidden /> Log out
         </button>
       </div>
     </div>
+  );
+}
+
+function Avatar({ user }) {
+  const [failed, setFailed] = useState(false);
+  if (user.avatarUrl && !failed) {
+    return (
+      // Google profile photos are on an external host; a plain img avoids next/image remote config.
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={user.avatarUrl}
+        alt=""
+        referrerPolicy="no-referrer"
+        onError={() => setFailed(true)}
+        className="size-9 rounded-full object-cover"
+      />
+    );
+  }
+  return (
+    <span className="grid size-9 place-items-center rounded-full bg-ink text-sm font-medium text-white" aria-hidden>
+      {user.name.slice(0, 1).toUpperCase()}
+    </span>
   );
 }
 
@@ -117,20 +130,20 @@ export default function DashboardShell({ children }) {
 
   return (
     <AuthContext.Provider value={auth}>
-      <div className="flex min-h-screen">
+      <div className="flex min-h-screen bg-white">
         {/* Desktop sidebar */}
-        <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-slate-200 bg-white lg:block">
+        <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-cloud bg-white lg:block">
           <Sidebar pathname={pathname} onLogout={logout} />
         </aside>
 
         {/* Mobile drawer */}
         {mobileOpen && (
           <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
-            <button type="button" className="absolute inset-0 bg-slate-900/40" aria-label="Close menu" onClick={() => setMobileOpen(false)} />
-            <aside className="absolute inset-y-0 left-0 w-72 bg-white shadow-xl">
+            <button type="button" className="absolute inset-0 bg-[rgba(128,128,128,0.65)]" aria-label="Close menu" onClick={() => setMobileOpen(false)} />
+            <aside className="absolute inset-y-0 left-0 w-72 bg-white">
               <button
                 type="button"
-                className="absolute right-3 top-4 rounded-lg p-1.5 text-slate-500 hover:bg-slate-100"
+                className="absolute right-3 top-5 rounded p-1.5 text-pewter transition-colors hover:bg-ash hover:text-ink"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close menu"
               >
@@ -142,31 +155,32 @@ export default function DashboardShell({ children }) {
         )}
 
         <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
-          <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur sm:px-6">
-            <button
-              type="button"
-              className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
-            >
-              <Menu className="size-5" />
-            </button>
-            <p className="hidden text-sm text-slate-500 lg:block">Identify the gap. Prioritise the gap. Build the skill.</p>
+          <header className="sticky top-0 z-30 flex min-h-16 items-center justify-between gap-3 bg-white/75 px-4 backdrop-blur-md sm:px-8">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                className="rounded p-1.5 text-ink transition-colors hover:bg-ash lg:hidden"
+                onClick={() => setMobileOpen(true)}
+                aria-label="Open menu"
+              >
+                <Menu className="size-5" />
+              </button>
+              <Logo className="lg:hidden" />
+              <p className="hidden text-sm text-pewter lg:block">Identify the gap. Prioritise the gap. Build the skill.</p>
+            </div>
             {user ? (
               <div className="flex items-center gap-3">
-                <div className="text-right">
-                  <p className="text-sm font-semibold text-slate-900">{user.name}</p>
-                  <p className="text-xs text-slate-500">{user.email}</p>
+                <div className="hidden text-right sm:block">
+                  <p className="text-sm font-medium text-ink">{user.name}</p>
+                  <p className="text-xs text-pewter">{user.email}</p>
                 </div>
-                <span className="grid size-9 place-items-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700" aria-hidden>
-                  {user.name.slice(0, 1).toUpperCase()}
-                </span>
+                <Avatar user={user} />
               </div>
             ) : (
               <Spinner label="Loading account..." />
             )}
           </header>
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6">
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-10 pt-6 sm:px-8">
             {error && error.status !== 401 && (
               <div className="mb-6">
                 <ErrorState error={error} onRetry={reload} title="Could not load your account" />
@@ -174,7 +188,7 @@ export default function DashboardShell({ children }) {
             )}
             {children}
           </main>
-          <footer className="px-6 pb-6 text-center text-xs text-slate-400">
+          <footer className="px-6 pb-8 text-center text-xs text-fog">
             Results are rule-based comparisons with curated role requirements. They are guidance, not a prediction of
             future careers or hiring outcomes.
           </footer>

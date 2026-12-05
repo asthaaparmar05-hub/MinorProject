@@ -43,16 +43,18 @@ async function requireAuth(req, res, next) {
     throw unauthorized('Your session has expired. Please log in again.');
   }
 
-  const user = await prisma.user.findUnique({
+  const row = await prisma.user.findUnique({
     where: { id: payload.sub },
-    select: { id: true, name: true, email: true, createdAt: true },
+    select: { id: true, name: true, email: true, avatarUrl: true, createdAt: true, passwordHash: true, googleId: true },
   });
-  if (!user) {
+  if (!row) {
     clearAuthCookie(res);
     throw unauthorized('Your session is no longer valid. Please log in again.');
   }
 
-  req.user = user;
+  // Never expose the hash or the Google id; only which sign-in methods the account has.
+  const { passwordHash, googleId, ...user } = row;
+  req.user = { ...user, hasPassword: Boolean(passwordHash), hasGoogle: Boolean(googleId) };
   next();
 }
 

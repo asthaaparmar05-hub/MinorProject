@@ -12,14 +12,14 @@ import { Alert, Badge, Button, Card, CardBody, CardTitle, EmptyState, ErrorState
 function TaskItem({ task, onStatus, busy }) {
   const done = task.status === 'COMPLETED';
   return (
-    <li className={`rounded-xl border p-4 ${done ? 'border-emerald-200 bg-emerald-50/40' : 'border-slate-200 bg-white'}`}>
+    <li className={`rounded-xl border p-4 ${done ? 'border-emerald-200 bg-emerald-50/40' : 'border-cloud bg-white'}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <span className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${done ? 'bg-emerald-500 text-white' : 'bg-indigo-50 text-indigo-700'}`}>
+          <span className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-medium ${done ? 'bg-emerald-500 text-white' : 'bg-accent-soft text-accent'}`}>
             {task.sequence}
           </span>
           <div className="min-w-0">
-            <h3 className={`font-semibold ${done ? 'text-slate-500 line-through' : 'text-slate-900'}`}>{task.title}</h3>
+            <h3 className={`font-medium ${done ? 'text-pewter line-through' : 'text-ink'}`}>{task.title}</h3>
             <div className="mt-1 flex flex-wrap gap-1.5">
               <Badge tone={PRIORITY[task.priority].tone}>{PRIORITY[task.priority].label}</Badge>
               <Badge tone={IMPORTANCE[task.importance].tone}>{IMPORTANCE[task.importance].label}</Badge>
@@ -41,20 +41,20 @@ function TaskItem({ task, onStatus, busy }) {
           ))}
         </select>
       </div>
-      <p className="mt-3 text-sm text-slate-700">{task.description}</p>
+      <p className="mt-3 text-sm text-graphite">{task.description}</p>
       <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {task.resourceUrl && (
-          <a href={task.resourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:text-indigo-500">
+          <a href={task.resourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-accent hover:text-accent-hover">
             <ExternalLink className="size-4" aria-hidden /> {task.resourceTitle}
           </a>
         )}
         {task.suggestedProject && (
-          <Link href="/dashboard/projects" className="inline-flex items-center gap-1 font-medium text-slate-700 hover:text-indigo-600">
+          <Link href="/dashboard/projects" className="inline-flex items-center gap-1 font-medium text-graphite hover:text-accent">
             <FolderKanban className="size-4" aria-hidden /> Project: {task.suggestedProject.title}
           </Link>
         )}
       </div>
-      {task.orderReason && <p className="mt-2 text-xs text-slate-500">Why here: {task.orderReason}</p>}
+      {task.orderReason && <p className="mt-2 text-xs text-pewter">Why here: {task.orderReason}</p>}
     </li>
   );
 }
@@ -89,15 +89,15 @@ function Roadmap({ roadmap, onChange }) {
         <CardBody className="space-y-3">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-xl font-bold text-slate-900">{roadmap.title}</h2>
-              <p className="text-sm text-slate-500">
+              <h2 className="text-xl font-medium text-ink">{roadmap.title}</h2>
+              <p className="text-sm text-pewter">
                 From the analysis on {formatDate(roadmap.analysis.createdAt, true)}. Ordered by priority: importance x gap, with
                 prerequisites first.
               </p>
             </div>
             <div className="text-right">
-              <p className="text-3xl font-extrabold text-emerald-600">{p.completionPercent}%</p>
-              <p className="text-xs text-slate-500">{p.completed} of {p.total} tasks complete</p>
+              <p className="text-3xl font-medium text-emerald-600">{p.completionPercent}%</p>
+              <p className="text-xs text-pewter">{p.completed} of {p.total} tasks complete</p>
             </div>
           </div>
           <ProgressBar value={p.completionPercent} tone="emerald" label="Roadmap completion" />
@@ -109,7 +109,7 @@ function Roadmap({ roadmap, onChange }) {
         </CardBody>
       </Card>
 
-      {notice && <Alert tone={notice.tone}>{notice.text} {notice.tone === 'success' && <Link href="/dashboard/skills" className="font-semibold underline">Update my skills</Link>}</Alert>}
+      {notice && <Alert tone={notice.tone}>{notice.text} {notice.tone === 'success' && <Link href="/dashboard/skills" className="font-medium underline">Update my skills</Link>}</Alert>}
 
       <ol className="space-y-3">
         {roadmap.tasks.map((t) => (
@@ -119,15 +119,15 @@ function Roadmap({ roadmap, onChange }) {
 
       {roadmap.projects.length > 0 && (
         <Card>
-          <CardTitle action={<Link href="/dashboard/projects" className="text-sm font-medium text-indigo-600">See details</Link>}>
+          <CardTitle action={<Link href="/dashboard/projects" className="text-sm font-medium text-accent">See details</Link>}>
             Projects for this roadmap
           </CardTitle>
           <CardBody>
             <ul className="space-y-2 text-sm">
               {roadmap.projects.map((proj) => (
                 <li key={proj.id}>
-                  <span className="font-medium text-slate-900">{proj.title}</span>{' '}
-                  <span className="text-slate-500">{proj.reason}</span>
+                  <span className="font-medium text-ink">{proj.title}</span>{' '}
+                  <span className="text-pewter">{proj.reason}</span>
                 </li>
               ))}
             </ul>

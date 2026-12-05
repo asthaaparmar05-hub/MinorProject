@@ -22,8 +22,10 @@ Every student-specific query is filtered by the logged-in user. Another student'
 | POST | `/auth/register` | `{ name, email, password }`. Password: 8+ characters, with a letter and a number. Rate-limited per email. |
 | POST | `/auth/login` | `{ email, password }`. Same error for an unknown email or a wrong password. |
 | POST | `/auth/logout` | Clears the cookie. |
-| GET 🔒 | `/auth/me` | Current user. |
-| DELETE 🔒 | `/auth/account` | `{ password }`. Deletes the account and all of its data (cascade). |
+| GET 🔒 | `/auth/me` | Current user, with `avatarUrl`, `hasPassword` and `hasGoogle` (never the hash or Google id). |
+| DELETE 🔒 | `/auth/account` | `{ password }` for accounts with a password, `{ confirm: "DELETE" }` for Google-only accounts. Deletes the account and all of its data (cascade). |
+| GET | `/auth/google?next=/dashboard/...` | Browser navigation, not fetch. Redirects to Google with state, nonce and PKCE (S256), kept in a signed 10-minute HTTP-only cookie. `next` must be a `/dashboard` path or it is ignored. If Google is not configured, redirects to `/login?error=google_unavailable`. |
+| GET | `/auth/google/callback` | Google redirects here. Checks state, exchanges the code, checks the ID token's issuer, audience, expiry, nonce and verified email, then finds the user by Google id, links by verified email, or creates a password-less account. Sets the session cookie and redirects to `next` (new accounts: `/dashboard/profile`). On failure redirects to `/login?error=` `google_denied`, `google_state`, `google_email`, `google_conflict` or `google_failed`. |
 
 ## Profile 🔒
 | Method | Path | Body / notes |

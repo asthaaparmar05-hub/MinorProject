@@ -16,7 +16,7 @@ not predict careers or salaries, and it does not recruit or select candidates.
 | Frontend | Next.js 16 (App Router, JavaScript), Tailwind CSS 4, Recharts |
 | Backend | Node.js + Express 5 (JavaScript), Zod validation, Multer, pdf-parse |
 | Database | PostgreSQL via Prisma 6 (Railway in production) |
-| Auth | bcrypt password hashes, JWT in an HTTP-only cookie |
+| Auth | bcrypt password hashes or Google sign-in (OAuth 2.0 + PKCE), JWT in an HTTP-only cookie |
 | Tests | Node built-in test runner (unit), scripted end-to-end API suite |
 
 ---
@@ -64,6 +64,18 @@ npm run dev
 ```
 
 Check it: <http://localhost:5000/api/health> should report `"databaseEncoding":"UTF8"`.
+
+#### Optional: Google sign-in
+
+1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), create an
+   **OAuth client ID** of type **Web application**.
+2. Under **Authorized redirect URIs**, add `http://localhost:3000/api/auth/google/callback`
+   (port 3000, not 5000: the browser reaches the API through the Next.js proxy).
+3. Download the client's JSON and save it as `backend/google-oauth-client.json` (git-ignored),
+   **or** set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `backend/.env`.
+4. Restart the API. The log says `[google] Sign-in enabled` and prints the redirect URI it uses.
+
+Without these, everything else works and the Google button explains that it is not set up.
 
 ### Terminal 3: web app
 

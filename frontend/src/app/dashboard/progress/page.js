@@ -43,7 +43,7 @@ export default function ProgressPage() {
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <Card>
           <CardTitle>Task status</CardTitle>
-          <CardBody>{t.total ? <TaskStatusChart tasks={t} /> : <p className="text-sm text-slate-500">No roadmap tasks yet.</p>}</CardBody>
+          <CardBody>{t.total ? <TaskStatusChart tasks={t} /> : <p className="text-sm text-pewter">No roadmap tasks yet.</p>}</CardBody>
         </Card>
         <Card>
           <CardTitle description={data.trend ? `Your fit for ${data.trend.roleName} in each analysis` : undefined}>Fit over time</CardTitle>
@@ -51,7 +51,7 @@ export default function ProgressPage() {
             {data.trend && data.trend.points.length > 1 ? (
               <FitTrendChart points={data.trend.points} />
             ) : (
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-pewter">
                 Run another analysis after updating your skills to see how your fit changes over time.
               </p>
             )}
@@ -67,10 +67,10 @@ export default function ProgressPage() {
               {data.roadmaps.map((r) => (
                 <li key={r.id}>
                   <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <Link href={`/dashboard/roadmap?id=${r.id}`} className="font-medium text-slate-900 hover:text-indigo-600">
+                    <Link href={`/dashboard/roadmap?id=${r.id}`} className="font-medium text-ink hover:text-accent">
                       {r.title}
                     </Link>
-                    <span className="text-slate-500">
+                    <span className="text-pewter">
                       {r.progress.completed}/{r.progress.total} tasks, {formatDate(r.createdAt)}
                     </span>
                   </div>
@@ -87,7 +87,7 @@ export default function ProgressPage() {
         <CardBody className="overflow-x-auto">
           <table className="min-w-full text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500">
+              <tr className="border-b border-cloud text-left text-xs uppercase tracking-wide text-pewter">
                 <th className="py-2 pr-4 font-medium">Date</th>
                 <th className="py-2 pr-4 font-medium">Target role</th>
                 <th className="py-2 pr-4 font-medium">Fit</th>
@@ -96,18 +96,18 @@ export default function ProgressPage() {
                 <th className="py-2 font-medium" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-cloud">
               {data.analyses.map((a) => (
                 <tr key={a.id}>
-                  <td className="py-2.5 pr-4 text-slate-600">{formatDate(a.createdAt, true)}</td>
-                  <td className="py-2.5 pr-4 font-medium text-slate-900">
+                  <td className="py-2.5 pr-4 text-graphite">{formatDate(a.createdAt, true)}</td>
+                  <td className="py-2.5 pr-4 font-medium text-ink">
                     {a.targetRole.name} {!a.targetChosen && <Badge tone="slate">auto</Badge>}
                   </td>
-                  <td className={`py-2.5 pr-4 font-semibold ${TEXT_TONE[fitTone(a.targetFitScore)]}`}>{pct(a.targetFitScore)}</td>
-                  <td className="py-2.5 pr-4 text-slate-600">{a.topMatch ? `${a.topMatch.roleName} (${pct(a.topMatch.fitScore)})` : '-'}</td>
-                  <td className="py-2.5 pr-4 text-slate-600">{a.skillsConsidered}</td>
+                  <td className={`py-2.5 pr-4 font-medium ${TEXT_TONE[fitTone(a.targetFitScore)]}`}>{pct(a.targetFitScore)}</td>
+                  <td className="py-2.5 pr-4 text-graphite">{a.topMatch ? `${a.topMatch.roleName} (${pct(a.topMatch.fitScore)})` : '-'}</td>
+                  <td className="py-2.5 pr-4 text-graphite">{a.skillsConsidered}</td>
                   <td className="py-2.5 text-right">
-                    <Link href={`/dashboard/analysis?id=${a.id}`} className="font-medium text-indigo-600 hover:text-indigo-500">
+                    <Link href={`/dashboard/analysis?id=${a.id}`} className="font-medium text-accent hover:text-accent-hover">
                       Open
                     </Link>
                   </td>

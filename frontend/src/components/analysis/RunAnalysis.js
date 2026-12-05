@@ -27,11 +27,11 @@ export default function RunAnalysis({ roles, defaultRoleId = '', compact = false
   }
 
   return (
-    <Card className={compact ? '' : 'border-indigo-200'}>
+    <Card className={compact ? '' : 'border-accent/30'}>
       <CardBody className="space-y-3">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex-1">
-            <label htmlFor="target-role" className="mb-1 block text-sm font-medium text-slate-700">
+            <label htmlFor="target-role" className="mb-1 block text-sm font-medium text-graphite">
               Target role
             </label>
             <select id="target-role" className={inputClass} value={roleId} onChange={(e) => setRoleId(e.target.value)}>
@@ -47,14 +47,14 @@ export default function RunAnalysis({ roles, defaultRoleId = '', compact = false
             <Target className="size-4" aria-hidden /> Run new analysis
           </Button>
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-pewter">
           Every run is saved as a snapshot, so earlier results stay available for comparison. Only confirmed skills are used.
         </p>
         {error && (
           <Alert tone={error.status === 422 ? 'warning' : 'error'}>
             {error.message}{' '}
             {error.status === 422 && (
-              <Link href="/dashboard/skills" className="font-semibold underline">
+              <Link href="/dashboard/skills" className="font-medium underline">
                 Go to My Skills
               </Link>
             )}

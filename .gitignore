@@ -23,3 +23,7 @@ Thumbs.db
 
 # test artifacts
 backend/test-output/
+
+# Google OAuth client secret (downloaded from Google Cloud Console)
+backend/google-oauth-client.json
+client_secret*.json

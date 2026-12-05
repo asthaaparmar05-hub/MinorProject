@@ -27,28 +27,28 @@ function DetectionTable({ detections }) {
     <div className="overflow-x-auto">
       <table className="min-w-full text-sm">
         <thead>
-          <tr className="border-b border-slate-200 text-left text-xs uppercase tracking-wide text-slate-500">
+          <tr className="border-b border-cloud text-left text-xs uppercase tracking-wide text-pewter">
             <th className="py-2 pr-4 font-medium">Skill</th>
             <th className="py-2 pr-4 font-medium">Matched text</th>
             <th className="py-2 pr-4 font-medium">Confidence</th>
             <th className="py-2 font-medium">Evidence</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-cloud">
           {detections.map((d) => (
             <tr key={d.skillId} className="align-top">
               <td className="py-2.5 pr-4">
-                <p className="font-medium text-slate-900">{d.skillName}</p>
-                <p className="text-xs text-slate-500">{categoryLabel(d.category)}</p>
+                <p className="font-medium text-ink">{d.skillName}</p>
+                <p className="text-xs text-pewter">{categoryLabel(d.category)}</p>
               </td>
-              <td className="py-2.5 pr-4 text-slate-700">
-                {d.implied ? <span className="text-slate-500">suggested by {d.impliedBy}</span> : <code className="rounded bg-slate-100 px-1">{d.matchedTerm}</code>}
-                {d.occurrences > 1 && <span className="ml-1 text-xs text-slate-500">x{d.occurrences}</span>}
+              <td className="py-2.5 pr-4 text-graphite">
+                {d.implied ? <span className="text-pewter">suggested by {d.impliedBy}</span> : <code className="rounded bg-ash px-1">{d.matchedTerm}</code>}
+                {d.occurrences > 1 && <span className="ml-1 text-xs text-pewter">x{d.occurrences}</span>}
               </td>
               <td className="py-2.5 pr-4">
                 <Badge tone={confidenceTone(d.confidence)}>{Math.round(d.confidence * 100)}%</Badge>
               </td>
-              <td className="max-w-md py-2.5 text-xs text-slate-600">{d.implied ? 'Implied, not mentioned directly.' : d.snippet}</td>
+              <td className="max-w-md py-2.5 text-xs text-graphite">{d.implied ? 'Implied, not mentioned directly.' : d.snippet}</td>
             </tr>
           ))}
         </tbody>
@@ -119,19 +119,19 @@ export default function ResumePage() {
 
       <Card>
         <CardBody>
-          <div className="flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center">
-            <span className="rounded-full bg-indigo-50 p-3 text-indigo-600">
+          <div className="flex flex-col items-center gap-3 rounded-xl border-2 border-dashed border-silver bg-ash px-6 py-10 text-center">
+            <span className="rounded-full bg-accent-soft p-3 text-accent">
               <Upload className="size-6" aria-hidden />
             </span>
             <div>
-              <label htmlFor="resume-file" className="cursor-pointer font-semibold text-indigo-600 hover:text-indigo-500">
+              <label htmlFor="resume-file" className="cursor-pointer font-medium text-accent hover:text-accent-hover">
                 Choose a PDF resume
               </label>
               <input id="resume-file" ref={inputRef} type="file" accept="application/pdf,.pdf" className="sr-only" onChange={pick} />
-              <p className="mt-1 text-xs text-slate-500">Text-based PDF, up to {MAX_MB} MB. Scanned images cannot be read yet.</p>
+              <p className="mt-1 text-xs text-pewter">Text-based PDF, up to {MAX_MB} MB. Scanned images cannot be read yet.</p>
             </div>
             {file && (
-              <p className="flex items-center gap-2 text-sm text-slate-700">
+              <p className="flex items-center gap-2 text-sm text-graphite">
                 <FileText className="size-4" aria-hidden /> {file.name} ({(file.size / 1024).toFixed(0)} KB)
               </p>
             )}
@@ -142,7 +142,7 @@ export default function ResumePage() {
           <div className="mt-4 space-y-3">
             {localError && <Alert tone="error">{localError}</Alert>}
             {failure && <Alert tone="error" title="We could not process this resume">{failure}</Alert>}
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-pewter">
               Privacy: only the extracted text is stored, linked to your account. The original PDF is not kept, and other
               students cannot see your resume.
             </p>
@@ -162,7 +162,7 @@ export default function ResumePage() {
               )
             }
           >
-            <span className="inline-flex items-center gap-2"><Sparkles className="size-4 text-indigo-600" aria-hidden /> Detected skills</span>
+            <span className="inline-flex items-center gap-2"><Sparkles className="size-4 text-accent" aria-hidden /> Detected skills</span>
           </CardTitle>
           <CardBody className="space-y-4">
             {result.summary.detected > 0 && (
@@ -186,15 +186,15 @@ export default function ResumePage() {
           ) : !history.data ? (
             <Spinner />
           ) : !history.data.resumes.length ? (
-            <p className="text-sm text-slate-500">No resumes uploaded yet.</p>
+            <p className="text-sm text-pewter">No resumes uploaded yet.</p>
           ) : (
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-cloud">
               {history.data.resumes.map((r) => (
                 <li key={r.id} className="py-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <p className="font-medium text-slate-900">{r.fileName}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="font-medium text-ink">{r.fileName}</p>
+                      <p className="text-xs text-pewter">
                         {formatDate(r.createdAt, true)}
                         {r.pageCount ? `, ${r.pageCount} page${r.pageCount > 1 ? 's' : ''}` : ''}
                         {r.status === 'PROCESSED' ? `, ${r.detectedCount} skills detected` : ''}

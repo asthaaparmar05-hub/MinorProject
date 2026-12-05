@@ -15,9 +15,9 @@ import RunAnalysis from './RunAnalysis';
 function FormulaPanel({ analysis }) {
   const role = analysis.viewingRole;
   return (
-    <details className="group rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
-      <summary className="cursor-pointer font-medium text-slate-800">How is this score calculated?</summary>
-      <div className="mt-3 space-y-2 text-slate-700">
+    <details className="group rounded border border-cloud bg-ash p-4 text-sm">
+      <summary className="cursor-pointer font-medium text-ink">How is this score calculated?</summary>
+      <div className="mt-3 space-y-2 text-graphite">
         <p>
           Each requirement has a weight (High = 3, Medium = 2, Low = 1) and a required level (1 Basic to 3 Strong). Your
           level comes only from skills you confirmed (0 to 3).
@@ -33,7 +33,7 @@ function FormulaPanel({ analysis }) {
           For reference, the synopsis&apos;s absolute proficiency index, sum(weight x your level) / (3 x sum(weight)) x 100,
           is <strong>{pct(role.proficiencyIndex)}</strong> for this role.
         </p>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-pewter">
           Formula version {analysis.formulaVersion}. {analysis.skillsConsidered} confirmed skills were used. This is a
           transparent rule-based comparison with curated requirements, not a probability of being hired.
         </p>
@@ -144,7 +144,7 @@ export default function AnalysisView() {
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-xl font-bold text-slate-900">{role.roleName}</h2>
+                  <h2 className="text-xl font-medium text-ink">{role.roleName}</h2>
                   {isTarget ? (
                     <Badge tone="indigo">{analysis.targetChosen ? 'Your target role' : 'Top match (auto-selected)'}</Badge>
                   ) : (
@@ -152,12 +152,12 @@ export default function AnalysisView() {
                   )}
                   {role.isPreferred && <Badge tone="emerald">In your preferences</Badge>}
                 </div>
-                <p className="mt-1 text-sm text-slate-600">{role.summary}</p>
-                <p className="mt-1 text-xs text-slate-500">Analysis from {formatDate(analysis.createdAt, true)}</p>
+                <p className="mt-1 text-sm text-graphite">{role.summary}</p>
+                <p className="mt-1 text-xs text-pewter">Analysis from {formatDate(analysis.createdAt, true)}</p>
               </div>
               <div className="text-right">
-                <p className={`text-4xl font-extrabold ${TEXT_TONE[tone]}`}>{pct(role.fitScore)}</p>
-                <p className="text-xs text-slate-500">current role fit</p>
+                <p className={`text-4xl font-medium ${TEXT_TONE[tone]}`}>{pct(role.fitScore)}</p>
+                <p className="text-xs text-pewter">current role fit</p>
               </div>
             </div>
             <ProgressBar value={role.fitScore} tone={tone} label="Role fit" />
@@ -166,7 +166,7 @@ export default function AnalysisView() {
               <Badge tone="amber">{role.counts.partial} need improvement</Badge>
               <Badge tone="rose">{role.counts.missing} missing</Badge>
               <div className="ml-auto flex flex-wrap items-center gap-2">
-                <label htmlFor="view-role" className="text-xs text-slate-500">View for</label>
+                <label htmlFor="view-role" className="text-xs text-pewter">View for</label>
                 <select
                   id="view-role"
                   className={`${inputBase} w-auto py-1.5`}
@@ -181,7 +181,7 @@ export default function AnalysisView() {
                 </select>
               </div>
             </div>
-            <ul className="list-disc space-y-1 pl-5 text-sm text-slate-700">
+            <ul className="list-disc space-y-1 pl-5 text-sm text-graphite">
               {role.explanation.map((e) => (
                 <li key={e}>{e}</li>
               ))}
@@ -196,13 +196,13 @@ export default function AnalysisView() {
 
         {analysis.gaps.some((g) => g.currentState === 'DETECTED_UNCONFIRMED') && (
           <Alert tone="warning" title="Some required skills were detected in your resume but not confirmed">
-            They count as None until you confirm them on <Link href="/dashboard/skills" className="font-semibold underline">My Skills</Link>. Then run a new analysis.
+            They count as None until you confirm them on <Link href="/dashboard/skills" className="font-medium underline">My Skills</Link>. Then run a new analysis.
           </Alert>
         )}
 
         <div className="grid gap-6 lg:grid-cols-5">
           <Card className="lg:col-span-2">
-            <CardTitle description="Grey: required level. Indigo: your confirmed level.">Current vs required</CardTitle>
+            <CardTitle description="Grey: required level. Dark: your confirmed level.">Current vs required</CardTitle>
             <CardBody>
               <GapChart gaps={analysis.gaps} />
             </CardBody>

@@ -11,13 +11,13 @@ export default function GapChart({ gaps }) {
     <div style={{ height }} role="img" aria-label="Bar chart comparing your current level with the required level for each skill">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ top: 8, right: 16, bottom: 8, left: 8 }} barGap={2}>
-          <CartesianGrid horizontal={false} stroke="#e2e8f0" />
-          <XAxis type="number" domain={[0, 3]} ticks={[0, 1, 2, 3]} tickFormatter={levelLabel} tick={{ fontSize: 12, fill: '#64748b' }} />
-          <YAxis type="category" dataKey="name" width={150} tick={{ fontSize: 12, fill: '#334155' }} />
-          <Tooltip formatter={(value, key) => [levelLabel(value), key]} cursor={{ fill: '#f1f5f9' }} />
+          <CartesianGrid horizontal={false} stroke="#eeeeee" />
+          <XAxis type="number" domain={[0, 3]} ticks={[0, 1, 2, 3]} tickFormatter={levelLabel} tick={{ fontSize: 12, fill: '#5c5e62' }} />
+          <YAxis type="category" dataKey="name" width={150} tick={{ fontSize: 12, fill: '#393c41' }} />
+          <Tooltip formatter={(value, key) => [levelLabel(value), key]} cursor={{ fill: '#f4f4f4' }} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
-          <Bar dataKey="Required" fill="#cbd5e1" radius={[0, 4, 4, 0]} barSize={10} />
-          <Bar dataKey="Current" fill="#4f46e5" radius={[0, 4, 4, 0]} barSize={10} />
+          <Bar dataKey="Required" fill="#d0d1d2" radius={[0, 4, 4, 0]} barSize={10} />
+          <Bar dataKey="Current" fill="#171a20" radius={[0, 4, 4, 0]} barSize={10} />
         </BarChart>
       </ResponsiveContainer>
     </div>

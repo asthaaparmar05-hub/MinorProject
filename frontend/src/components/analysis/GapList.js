@@ -12,14 +12,14 @@ function GapRow({ g }) {
     <li className="py-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="font-medium text-slate-900">
+          <p className="font-medium text-ink">
             {g.skillName}
-            {g.groupLabel && <span className="ml-2 text-xs font-normal text-slate-500">{g.groupLabel}</span>}
+            {g.groupLabel && <span className="ml-2 text-xs font-normal text-pewter">{g.groupLabel}</span>}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">
-            You: <strong className="text-slate-700">{levelLabel(g.currentLevel)}</strong> ({CURRENT_STATE[g.currentState]}). Needed:{' '}
-            <strong className="text-slate-700">{levelLabel(g.requiredLevel)}</strong>
-            {g.gap > 0 && <>. Gap: <strong className="text-slate-700">{g.gap}</strong></>}
+          <p className="mt-0.5 text-xs text-pewter">
+            You: <strong className="text-graphite">{levelLabel(g.currentLevel)}</strong> ({CURRENT_STATE[g.currentState]}). Needed:{' '}
+            <strong className="text-graphite">{levelLabel(g.requiredLevel)}</strong>
+            {g.gap > 0 && <>. Gap: <strong className="text-graphite">{g.gap}</strong></>}
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -27,7 +27,7 @@ function GapRow({ g }) {
           <Badge tone={STATUS[g.status].tone}>{STATUS[g.status].label}</Badge>
         </div>
       </div>
-      <p className="mt-1.5 text-sm text-slate-600">{g.explanation}</p>
+      <p className="mt-1.5 text-sm text-graphite">{g.explanation}</p>
     </li>
   );
 }
@@ -42,10 +42,10 @@ export default function GapList({ gaps }) {
           <section key={key}>
             <div className="mb-1 flex items-center gap-2">
               <Badge tone={PRIORITY[key].tone}>{items.length}</Badge>
-              <h3 className="font-semibold text-slate-900">{title}</h3>
-              <span className="text-xs text-slate-500">{hint}</span>
+              <h3 className="font-medium text-ink">{title}</h3>
+              <span className="text-xs text-pewter">{hint}</span>
             </div>
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-cloud">
               {items.map((g) => (
                 <GapRow key={g.skillId} g={g} />
               ))}

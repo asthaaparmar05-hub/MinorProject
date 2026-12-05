@@ -10,13 +10,13 @@ function ProjectCard({ project }) {
     <Card>
       <CardBody className="space-y-3">
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <h2 className="text-lg font-semibold text-slate-900">{project.title}</h2>
+          <h2 className="text-lg font-medium text-ink">{project.title}</h2>
           <Badge tone={DIFFICULTY[project.difficulty].tone}>{DIFFICULTY[project.difficulty].label}</Badge>
         </div>
-        <p className="text-sm font-medium text-indigo-700">{project.reason}</p>
-        <p className="text-sm text-slate-700">{project.description}</p>
+        <p className="text-sm font-medium text-accent">{project.reason}</p>
+        <p className="text-sm text-graphite">{project.description}</p>
         <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Skills it develops</p>
+          <p className="mb-1 text-xs font-medium uppercase tracking-wide text-pewter">Skills it develops</p>
           <div className="flex flex-wrap gap-1.5">
             {project.skills.map((s) => (
               <Badge key={s.id} tone={s.isGap ? 'indigo' : 'slate'} title={s.isGap ? 'One of your priority gaps' : undefined}>
@@ -24,12 +24,12 @@ function ProjectCard({ project }) {
               </Badge>
             ))}
           </div>
-          <p className="mt-1 text-xs text-slate-500">Highlighted skills are your current gaps.</p>
+          <p className="mt-1 text-xs text-pewter">Highlighted skills are your current gaps.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Prerequisites</p>
-            <ul className="list-disc pl-5 text-sm text-slate-700">
+            <p className="mb-1 text-xs font-medium uppercase tracking-wide text-pewter">Prerequisites</p>
+            <ul className="list-disc pl-5 text-sm text-graphite">
               {project.prerequisites.map((p) => (
                 <li key={p}>{p}</li>
               ))}
@@ -37,16 +37,16 @@ function ProjectCard({ project }) {
           </div>
           {project.resourceUrl && (
             <div>
-              <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">Start here</p>
-              <a href={project.resourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-500">
+              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-pewter">Start here</p>
+              <a href={project.resourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm font-medium text-accent hover:text-accent-hover">
                 <ExternalLink className="size-4" aria-hidden /> {project.resourceTitle || 'Resource'}
               </a>
             </div>
           )}
         </div>
-        <details className="rounded-lg bg-slate-50 p-3 text-sm">
-          <summary className="cursor-pointer font-medium text-slate-800">Suggested steps</summary>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-slate-700">
+        <details className="rounded bg-ash p-3 text-sm">
+          <summary className="cursor-pointer font-medium text-ink">Suggested steps</summary>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-graphite">
             {project.steps.map((s) => (
               <li key={s}>{s}</li>
             ))}
@@ -84,7 +84,7 @@ export default function ProjectsPage() {
   return (
     <>
       {header}
-      <p className="mb-4 text-sm text-slate-500">
+      <p className="mb-4 text-sm text-pewter">
         For your <strong>{data.roleName}</strong> {data.source === 'roadmap' ? 'roadmap' : 'analysis'}.
       </p>
       <div className="grid gap-4 lg:grid-cols-2">

@@ -71,8 +71,8 @@ function ProfileForm({ initial, roles, initialCompleteness, onSaved }) {
       <Card>
         <CardBody>
           <div className="mb-2 flex justify-between text-sm">
-            <span className="font-medium text-slate-700">Profile completeness</span>
-            <span className="font-semibold text-slate-900">{completeness}%</span>
+            <span className="font-medium text-graphite">Profile completeness</span>
+            <span className="font-medium text-ink">{completeness}%</span>
           </div>
           <ProgressBar value={completeness} tone="indigo" label="Profile completeness" />
         </CardBody>
@@ -112,7 +112,7 @@ function ProfileForm({ initial, roles, initialCompleteness, onSaved }) {
             <input id="interests" className={inputClass} value={form.interests} onChange={set('interests')} />
           </Field>
           <fieldset>
-            <legend className="mb-2 text-sm font-medium text-slate-700">Preferred roles (up to 5)</legend>
+            <legend className="mb-2 text-sm font-medium text-graphite">Preferred roles (up to 5)</legend>
             <div className="flex flex-wrap gap-2">
               {roles.map((r) => {
                 const on = form.preferredRoleIds.includes(r.id);
@@ -122,7 +122,7 @@ function ProfileForm({ initial, roles, initialCompleteness, onSaved }) {
                     type="button"
                     aria-pressed={on}
                     onClick={() => toggleRole(r.id)}
-                    className={`rounded-full px-3 py-1.5 text-sm ring-1 ring-inset transition ${on ? 'bg-indigo-600 text-white ring-indigo-600' : 'bg-white text-slate-700 ring-slate-300 hover:bg-slate-50'}`}
+                    className={`rounded-full px-3 py-1.5 text-sm ring-1 ring-inset transition ${on ? 'bg-accent text-white ring-accent' : 'bg-white text-graphite ring-silver hover:bg-ash'}`}
                   >
                     {r.name}
                   </button>
@@ -142,9 +142,9 @@ function ProfileForm({ initial, roles, initialCompleteness, onSaved }) {
           Projects
         </CardTitle>
         <CardBody className="space-y-4">
-          {!form.projects.length && <p className="text-sm text-slate-500">No projects added yet.</p>}
+          {!form.projects.length && <p className="text-sm text-pewter">No projects added yet.</p>}
           {form.projects.map((p, i) => (
-            <div key={i} className="grid gap-3 rounded-lg border border-slate-200 p-4 sm:grid-cols-2">
+            <div key={i} className="grid gap-3 rounded border border-cloud p-4 sm:grid-cols-2">
               <Field label="Title" htmlFor={`p-title-${i}`} error={errors[`projects.${i}.title`]}>
                 <input id={`p-title-${i}`} className={inputClass} value={p.title} onChange={setItem('projects', i, 'title')} />
               </Field>
@@ -170,9 +170,9 @@ function ProfileForm({ initial, roles, initialCompleteness, onSaved }) {
           Certifications
         </CardTitle>
         <CardBody className="space-y-4">
-          {!form.certifications.length && <p className="text-sm text-slate-500">No certifications added yet.</p>}
+          {!form.certifications.length && <p className="text-sm text-pewter">No certifications added yet.</p>}
           {form.certifications.map((c, i) => (
-            <div key={i} className="grid gap-3 rounded-lg border border-slate-200 p-4 sm:grid-cols-4">
+            <div key={i} className="grid gap-3 rounded border border-cloud p-4 sm:grid-cols-4">
               <Field label="Name" htmlFor={`c-name-${i}`} className="sm:col-span-2" error={errors[`certifications.${i}.name`]}>
                 <input id={`c-name-${i}`} className={inputClass} value={c.name} onChange={setItem('certifications', i, 'name')} />
               </Field>
@@ -193,7 +193,7 @@ function ProfileForm({ initial, roles, initialCompleteness, onSaved }) {
         </CardBody>
       </Card>
 
-      <div className="sticky bottom-4 flex flex-wrap items-center justify-end gap-3 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-sm backdrop-blur">
+      <div className="sticky bottom-4 flex flex-wrap items-center justify-end gap-3 rounded-xl border border-cloud bg-white/95 p-3 backdrop-blur">
         {status && <Alert tone={status.tone} className="flex-1">{status.text}</Alert>}
         <Button type="submit" loading={saving}>Save profile</Button>
       </div>

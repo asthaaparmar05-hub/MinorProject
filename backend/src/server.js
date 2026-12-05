@@ -1,3 +1,4 @@
+require('./config/tls'); // first: outgoing HTTPS must trust the OS certificate store
 const env = require('./config/env');
 const app = require('./app');
 const prisma = require('./config/database');

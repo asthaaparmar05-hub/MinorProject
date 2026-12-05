@@ -69,9 +69,9 @@ export default function DashboardPage() {
                     {s.done ? (
                       <CircleCheck className="size-5 shrink-0 text-emerald-500" aria-label="Done" />
                     ) : (
-                      <Circle className={`size-5 shrink-0 ${s === nextStep ? 'text-indigo-500' : 'text-slate-300'}`} aria-label="To do" />
+                      <Circle className={`size-5 shrink-0 ${s === nextStep ? 'text-accent' : 'text-silver'}`} aria-label="To do" />
                     )}
-                    <span className={s.done ? 'text-slate-400 line-through' : s === nextStep ? 'font-semibold text-slate-900 group-hover:text-indigo-600' : 'text-slate-700 group-hover:text-indigo-600'}>
+                    <span className={s.done ? 'text-fog line-through' : s === nextStep ? 'font-medium text-ink group-hover:text-accent' : 'text-graphite group-hover:text-accent'}>
                       {s.label}
                     </span>
                   </Link>
@@ -84,7 +84,7 @@ export default function DashboardPage() {
         <Card className="lg:col-span-3">
           <CardTitle
             description={latest ? `From your analysis on ${formatDate(latest.createdAt, true)}` : undefined}
-            action={latest && <Link href="/dashboard/careers" className="text-sm font-medium text-indigo-600 hover:text-indigo-500">All matches</Link>}
+            action={latest && <Link href="/dashboard/careers" className="text-sm font-medium text-accent hover:text-accent-hover">All matches</Link>}
           >
             Top career matches
           </CardTitle>
@@ -94,20 +94,20 @@ export default function DashboardPage() {
                 {latest.roleScores.slice(0, 4).map((r) => (
                   <li key={r.roleId}>
                     <div className="mb-1 flex items-center justify-between text-sm">
-                      <span className="font-medium text-slate-800">
+                      <span className="font-medium text-ink">
                         {r.roleName} {r.roleId === latest.targetRole.id && <Badge tone="indigo" className="ml-1">Target</Badge>}
                       </span>
-                      <span className="font-semibold text-slate-700">{pct(r.fitScore)}</span>
+                      <span className="font-medium text-graphite">{pct(r.fitScore)}</span>
                     </div>
                     <ProgressBar value={r.fitScore} tone={fitTone(r.fitScore)} label={`${r.roleName} fit`} />
                   </li>
                 ))}
               </ul>
             ) : (
-              <div className="py-6 text-center text-sm text-slate-600">
+              <div className="py-6 text-center text-sm text-graphite">
                 Run your first analysis to see how your skills compare with each role.
                 <div className="mt-3">
-                  <Link href="/dashboard/analysis" className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-500">
+                  <Link href="/dashboard/analysis" className="inline-flex items-center gap-1 font-medium text-accent hover:text-accent-hover">
                     Go to Skill Gap Analysis <ArrowRight className="size-4" aria-hidden />
                   </Link>
                 </div>
@@ -119,16 +119,16 @@ export default function DashboardPage() {
 
       {data.currentRoadmap && (
         <Card className="mt-6">
-          <CardTitle action={<Link href="/dashboard/roadmap" className="text-sm font-medium text-indigo-600 hover:text-indigo-500">Open roadmap</Link>}>
+          <CardTitle action={<Link href="/dashboard/roadmap" className="text-sm font-medium text-accent hover:text-accent-hover">Open roadmap</Link>}>
             {data.currentRoadmap.title}
           </CardTitle>
           <CardBody>
-            <div className="mb-2 flex justify-between text-sm text-slate-600">
+            <div className="mb-2 flex justify-between text-sm text-graphite">
               <span>
                 {data.currentRoadmap.progress.completed} completed, {data.currentRoadmap.progress.inProgress} in progress,{' '}
                 {data.currentRoadmap.progress.notStarted} not started
               </span>
-              <span className="font-semibold">{data.currentRoadmap.progress.completionPercent}%</span>
+              <span className="font-medium">{data.currentRoadmap.progress.completionPercent}%</span>
             </div>
             <ProgressBar value={data.currentRoadmap.progress.completionPercent} tone="emerald" label="Roadmap completion" />
           </CardBody>

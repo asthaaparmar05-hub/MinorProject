@@ -12,4 +12,8 @@ router.post('/logout', c.logout);
 router.get('/me', requireAuth, c.me);
 router.delete('/account', requireAuth, authLimiter, validate({ body: deleteAccountSchema }), c.deleteAccount);
 
+// Google sign-in (browser navigations, not fetch calls: they answer with redirects).
+router.get('/google', c.googleStart);
+router.get('/google/callback', c.googleCallback);
+
 module.exports = router;

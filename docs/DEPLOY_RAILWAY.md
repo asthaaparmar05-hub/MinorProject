@@ -39,8 +39,15 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 | `NODE_ENV` | `production` |
 | `FRONTEND_URL` | The frontend's public URL, e.g. `https://nocapskills-web.up.railway.app` (set after step 3) |
 | `TRUST_PROXY_HOPS` | `1` |
+| `GOOGLE_CLIENT_ID` | Optional. From your Google OAuth "Web application" client. Without it and the secret, the Google button explains it is not set up. |
+| `GOOGLE_CLIENT_SECRET` | Optional. Same client. Keep it in Railway variables only, never in the repo. |
 
    Railway sets `PORT` itself. Don't set it.
+
+   **Google sign-in:** in Google Cloud Console, add `https://<frontend-domain>/api/auth/google/callback`
+   to the client's **Authorized redirect URIs** (the frontend domain, because the browser reaches the API
+   through the Next.js `/api` proxy). The API derives this URI from the first `FRONTEND_URL`; set
+   `GOOGLE_REDIRECT_URI` only if you need a different one.
 4. **Networking** → **Generate Domain**. Open `https://<backend-domain>/api/health` and check for
    `"database":"connected"` and `"databaseEncoding":"UTF8"`.
 

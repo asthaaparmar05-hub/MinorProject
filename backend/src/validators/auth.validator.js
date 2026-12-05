@@ -18,8 +18,11 @@ const loginSchema = z.object({
   password: z.string().min(1, 'Password is required').max(200),
 });
 
+// Password accounts send `password`; Google-only accounts send `confirm: "DELETE"`.
+// Which one is required depends on the account, so the service checks it.
 const deleteAccountSchema = z.object({
-  password: z.string().min(1, 'Password is required').max(200),
+  password: z.string().min(1, 'Password is required').max(200).optional(),
+  confirm: z.string().max(20).optional(),
 });
 
 module.exports = { registerSchema, loginSchema, deleteAccountSchema };

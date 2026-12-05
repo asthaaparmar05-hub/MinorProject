@@ -15,10 +15,10 @@ function PendingRow({ skill, onConfirm, onReject, busy }) {
   return (
     <li className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="min-w-0">
-        <p className="font-medium text-slate-900">
-          {skill.name} <span className="text-xs font-normal text-slate-500">{categoryLabel(skill.category)}</span>
+        <p className="font-medium text-ink">
+          {skill.name} <span className="text-xs font-normal text-pewter">{categoryLabel(skill.category)}</span>
         </p>
-        {skill.evidence && <p className="mt-0.5 line-clamp-2 text-xs text-slate-500">{skill.evidence}</p>}
+        {skill.evidence && <p className="mt-0.5 line-clamp-2 text-xs text-pewter">{skill.evidence}</p>}
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <Badge tone={skill.confidence >= 0.85 ? 'emerald' : 'amber'} title="Detection confidence">
@@ -64,7 +64,7 @@ function AddSkill({ catalogue, owned, onAdd, busy }) {
       <CardTitle description='Search by name or common alias. For example, "JS" finds JavaScript and "sklearn" finds scikit-learn.'>Add a skill manually</CardTitle>
       <CardBody className="space-y-3">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-2.5 size-4 text-slate-400" aria-hidden />
+          <Search className="pointer-events-none absolute left-3 top-2.5 size-4 text-fog" aria-hidden />
           <input
             className={`${inputClass} pl-9`}
             placeholder="Search the skill catalogue..."
@@ -75,28 +75,28 @@ function AddSkill({ catalogue, owned, onAdd, busy }) {
         </div>
         {query && !selected && (
           matches.length ? (
-            <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200">
+            <ul className="divide-y divide-cloud rounded border border-cloud">
               {matches.map((s) => (
                 <li key={s.id}>
-                  <button type="button" className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-slate-50" onClick={() => setSelected(s)}>
+                  <button type="button" className="flex w-full items-center justify-between px-3 py-2 text-left text-sm hover:bg-ash" onClick={() => setSelected(s)}>
                     <span>
-                      <span className="font-medium text-slate-900">{s.name}</span>
-                      {s.aliases.length > 0 && <span className="ml-2 text-xs text-slate-500">also: {s.aliases.slice(0, 3).join(', ')}</span>}
+                      <span className="font-medium text-ink">{s.name}</span>
+                      {s.aliases.length > 0 && <span className="ml-2 text-xs text-pewter">also: {s.aliases.slice(0, 3).join(', ')}</span>}
                     </span>
-                    <span className="text-xs text-slate-500">{categoryLabel(s.category)}</span>
+                    <span className="text-xs text-pewter">{categoryLabel(s.category)}</span>
                   </button>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-pewter">
               No catalogue skill matches &quot;{query}&quot;. The catalogue is curated, so unknown terms are not guessed.
             </p>
           )
         )}
         {selected && (
-          <div className="flex flex-wrap items-center gap-3 rounded-lg bg-indigo-50 p-3">
-            <span className="text-sm font-medium text-slate-900">{selected.name}</span>
+          <div className="flex flex-wrap items-center gap-3 rounded bg-accent-soft p-3">
+            <span className="text-sm font-medium text-ink">{selected.name}</span>
             <LevelSelect id="add-level" label={`Your level in ${selected.name}`} value={level} onChange={setLevel} />
             <Button
               size="sm"
@@ -173,8 +173,8 @@ export default function SkillsPage() {
         <CardBody className="grid gap-3 sm:grid-cols-4">
           {LEVELS.map((l) => (
             <div key={l.value} className="text-sm">
-              <p className="font-semibold text-slate-900">{l.value}: {l.label}</p>
-              <p className="text-xs text-slate-500">{l.hint}</p>
+              <p className="font-medium text-ink">{l.value}: {l.label}</p>
+              <p className="text-xs text-pewter">{l.hint}</p>
             </div>
           ))}
         </CardBody>
@@ -188,7 +188,7 @@ export default function SkillsPage() {
             Review detected skills ({pending.length})
           </CardTitle>
           <CardBody>
-            <ul className="divide-y divide-slate-100">
+            <ul className="divide-y divide-cloud">
               {pending.map((s) => (
                 <PendingRow
                   key={s.skillId}
@@ -215,12 +215,12 @@ export default function SkillsPage() {
               <CardBody className="space-y-5">
                 {grouped.map(({ cat, items }) => (
                   <section key={cat}>
-                    <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{categoryLabel(cat)}</h3>
-                    <ul className="divide-y divide-slate-100">
+                    <h3 className="mb-2 text-xs font-medium uppercase tracking-wide text-pewter">{categoryLabel(cat)}</h3>
+                    <ul className="divide-y divide-cloud">
                       {items.map((s) => (
                         <li key={s.skillId} className="flex items-center justify-between gap-3 py-2">
                           <div className="flex items-center gap-2">
-                            <span className="font-medium text-slate-900">{s.name}</span>
+                            <span className="font-medium text-ink">{s.name}</span>
                             <Badge tone="slate">{s.origin === 'RESUME' ? 'from resume' : 'added by you'}</Badge>
                           </div>
                           <div className="flex items-center gap-1">
@@ -266,7 +266,7 @@ export default function SkillsPage() {
                         type="button"
                         disabled={busy}
                         onClick={() => remove(s.skillId, s.name)}
-                        className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600 hover:bg-slate-200"
+                        className="rounded-full bg-ash px-3 py-1 text-xs text-graphite hover:bg-cloud"
                         title="Forget this rejection (it may be suggested again on your next upload)"
                       >
                         {s.name} x
